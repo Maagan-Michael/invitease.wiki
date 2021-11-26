@@ -8,8 +8,12 @@
 * user_id - Identification for a specific user (UUID).
 * first_name - User's first name
 * last_name - User's last name
-* cellular_number - User's cellular phone number
-* email - User's email address
+* level - Permission level for the user.
+  * Basic - Regular users.
+  * Guard - Security guards operating the gate.
+  * Moderators - Security moderators reponsible for the total security and the gatekeeping.
+* cellular_number - User's cellular phone number (Should be restricted with Regex)
+* email - User's email address (Should be restricted with Regex).
 ### Invitations
 #### Primary key - invitation_id.
 * invitation_id - Identification for an active or inactive current invitation (UUID).

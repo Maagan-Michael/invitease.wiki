@@ -16,9 +16,12 @@
 ### Invitations
 #### Primary key - invitation_id.
 * invitation_id - Identification for an active or inactive current invitation (UUID).
-* summoner_id - The identification of the summoning user.
-* entered_guests - Number of guests already passed the gate.
-* total_guests - Number of total invited guests.
+* user_id - The identification of the summoning user.
+* invitees_admited - Number of guests already passed the gate.
+* invitees_amount - Number of total invited guests.
+* invitees_arrival_time - The time and date when the guests are arriving.
+* active- The status of the request.
+* creation_time - When was this entry created.
 * mod_time - When was the last action performed on this entry.
 * comment - Some free text for the guard, limited to a reasonable amount of characters.
 ### Event log

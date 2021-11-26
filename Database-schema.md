@@ -1,4 +1,3 @@
-# Database layout
 ## Tables
 * Users - All possible actors in the system.
 * Invitations - The active and inactive current invitations.

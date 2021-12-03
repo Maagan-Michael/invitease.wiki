@@ -15,7 +15,7 @@
 * email - User's email address (Should be restricted with Regex).
 * creation_timestamp - The timestamp of the user creation.
 * modify_timestamp - The timestamp of the user modification.
-* active - Is the user currently active.
+* is_active - Is the user currently active.
 ### Invitations
 #### Primary key - invitation_id.
 * invitation_id - Identification for an active or inactive current invitation (UUID).
@@ -24,7 +24,7 @@
 * invitees_amount - Number of total invited guests.
 * invitees_estimated_arrival_timestamp - The time and date when the guests are supposed to arrive.
 * invitees_arrival_timestamp_end - The time and date of the upcoming Saturday midnight.# 
-* active - The status of the request.
+* is_active - The status of the request.
 * creation_timestamp - When was this entry created.
 * modify_timestamp - When was the last action performed on this entry.
 * comment_for_guard - Some free text for the guard, limited to a reasonable amount of characters.
@@ -44,4 +44,52 @@
 * user_id - Who's invitation is this? - Correlates to the User's UUID, applicable for all except guard shift start\end.
 * guard_id - The identification of the guard performed the action.
 * invitation_id - The identification of the invite in question, applicable for all except guard shift start\end.
+* creation_timestamp - When was this entry created.
+* modify_timestamp - When was the last action performed on this entry.
 
+[[https://github.com/Maagan-Michael/invitease/blob/schema/docs/images/database.png|alt=erd diagram]]
+
+<details>
+<summary>Source</summary>
+<pre>
+Table users {
+  user_id UUID [pk] 
+  first_name varchar(255)
+  last_name varchar(255)
+  cellular_number varchar(20)
+  email varchar(255)
+  user_role varchar
+  is_active boolean
+  creation_timestamp timestamptz
+  modify_timestamp timestamptz
+}
+
+Table invitations {
+  invitation_id UUID [pk]
+  user_id UUID
+  invitees_amount INT
+	invitees_admitted INT
+	invitees_arrival_timestamp TIMESTAMPTZ 
+	is_active BOOLEAN 
+	creation_timestamp TIMESTAMPTZ 
+	modify_timestamp TIMESTAMPTZ 
+	comment_for_guard TEXT
+}
+
+Table event_log {
+  event_id UUID
+	event_timestamp TIMESTAMPTZ
+	event_type varchar
+	amount_before INT
+	amount_after INT
+	user_id UUID
+	guard_id UUID
+	invitation_id UUID
+}
+
+Ref: invitations.user_id > users.user_id  
+Ref: event_log.user_id > users.user_id
+Ref: event_log.guard_id > users.user_id
+Ref: event_log.invitation_id > invitations.invitation_id  
+</pre>
+</details>

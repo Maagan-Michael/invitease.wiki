@@ -47,7 +47,7 @@
 * creation_timestamp - When was this entry created.
 * modify_timestamp - When was the last action performed on this entry.
 
-[[https://github.com/Maagan-Michael/invitease/blob/schema/docs/images/database.png|alt=erd diagram]]
+[[https://github.com/Maagan-Michael/invitease/blob/main/docs/images/database.png|alt=erd diagram]]
 
 <details>
 <summary>Source</summary>

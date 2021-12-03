@@ -51,6 +51,7 @@
 
 <details>
 <summary>Source</summary>
+<a href="https://dbdiagram.io/d">Editor</a>
 <pre>
 Table users {
   user_id UUID [pk] 

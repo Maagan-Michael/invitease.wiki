@@ -24,11 +24,11 @@ This is the screen where the guard is handling the invitations and guests.
 
 # Moderator screen
 This is the screen where the moderator can download the event log and configure the active guards.
-# Input parameters
+## Input parameters
 * Search for a user to promote/demote
-# Output parameters
+## Output parameters
 * User list according to search
-# Actions
+## Actions
 * Promote user
 * Demote user
 * Download report

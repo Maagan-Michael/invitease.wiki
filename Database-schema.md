@@ -43,8 +43,6 @@
 * user_id - Who's invitation is this? - Correlates to the User's UUID, applicable for all except guard shift start\end.
 * guard_id - The identification of the guard performed the action.
 * invitation_id - The identification of the invite in question, applicable for all except guard shift start\end.
-* creation_timestamp - When was this entry created.
-* modify_timestamp - When was the last action performed on this entry.
 
 [[https://github.com/Maagan-Michael/invitease/blob/main/docs/images/database.png|alt=erd diagram]]
 
